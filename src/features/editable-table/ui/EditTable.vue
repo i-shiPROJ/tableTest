@@ -76,6 +76,7 @@ const columns: DataTableColumns<TableRow> = [
         valueFormat: "yyyy-MM-dd",
         clearable: true,
         formattedValue: row.priceEndDate,
+        disabled: !row.isActual,
         "onUpdate:formattedValue": (val: string | null) => {
           row.priceEndDate = val;
           outObjecttoConsole(row);
@@ -94,6 +95,7 @@ const columns: DataTableColumns<TableRow> = [
         precision: 2,
         clearable: true,
         placeholder: "0.00",
+        disabled: !row.isActual,
         parse: (input: string) => {
           const valNum = parseRuNumber(input);
           return Number.isNaN(valNum) ? null : valNum;
@@ -125,6 +127,7 @@ const columns: DataTableColumns<TableRow> = [
         precision: 2,
         clearable: true,
         placeholder: "0",
+        disabled: !row.isActual,
         parse: (input: string) => {
           const valNum = parseFloat(input.replace(",", "."));
           return Number.isNaN(valNum) ? null : valNum;
